@@ -216,15 +216,12 @@ def load_and_process_data():
         
     makers_df = pd.concat([makers_df, lifespan_df], axis=1)
 
-    # Calculate Century for everyone
-    birth_years = pd.to_numeric(makers_df['birth'], errors='coerce')
-    derived_century = birth_years.apply(lambda b: int((b + 35) // 100 + 1) if not pd.isna(b) and b > 0 else np.nan)
-    
+    # Century: read from the maker file as it is (METHODOLOGY: the century of the middle of the working life,
+    # set once in the file; a maker with no century there is "Unknown")
     if 'century' not in makers_df.columns:
         makers_df['century'] = np.nan
-        
+
     makers_df['century'] = pd.to_numeric(makers_df['century'], errors='coerce')
-    makers_df['century'] = makers_df['century'].fillna(derived_century)
     makers_df['century'] = makers_df['century'].apply(
         lambda c: str(int(c)) if not pd.isna(c) and c > 0 else "Unknown"
     )

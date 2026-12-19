@@ -54,29 +54,20 @@ def save_makers(makers):
 
 def calculate_century(birth, death):
     """
-    Applies the generalized century classification rule across all eras:
-    If born in the second half of any century (XX50), they belong to century (XX+2)
-    UNLESS they passed away before the turn of that century (XX+1 * 100).
+    The one century rule (26 Nov 2026; tools/makers/century_rule.py in analytic2, notes/METHODOLOGY.md 6.7):
+    the century of the MIDDLE of the working life. Work starts at 16 and ends at death (death unknown:
+    birth + 70). middle = (birth + 16 + end) / 2, century = (middle - 1) // 100 + 1. No birth year: "Unknown".
+    No death year and born 1941 or later (alive): "21".
     """
     b_val = safe_int(birth)
     d_val = safe_int(death)
-    
+
     if not b_val:
         return "Unknown"
-        
-    xx = b_val // 100
-    mid_century = xx * 100 + 50
-    turn_of_century = (xx + 1) * 100
-    
-    if b_val > mid_century:
-        if d_val and d_val < turn_of_century:
-            target_century = xx + 1  # Standard birth century
-        else:
-            target_century = xx + 2  # Subsequent century
-    else:
-        target_century = xx + 1      # Standard birth century
-        
-    return str(target_century)
+    if not d_val and b_val >= 1941:
+        return "21"
+    end = d_val if d_val else b_val + 70
+    return str(int(((b_val + 16 + end) / 2 - 1) // 100 + 1))
 
 def main():
     print("=" * 55)

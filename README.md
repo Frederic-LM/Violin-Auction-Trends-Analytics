@@ -2,10 +2,10 @@
 
 Interactive results: https://www.ruederome.com/trend.php
 
-**Data version 1.18** (frozen 4 November 2026). `maker_cagr_master_list.csv` holds the violin results of that version:
-639 deceased makers with at least 10 sales over 15 years, each measured on their sales from 1975 on (the same years
+**Data version 1.25** (frozen 19 December 2026). `maker_cagr_master_list.csv` holds the violin results of that version:
+656 deceased makers with at least 10 sales over 15 years, each measured on their sales from 1975 on (the same years
 for every maker), counted lots only (accepted attributions, house known, no small sizes, no student or damaged lots).
-The violin-bow results are in `maker_cagr_master_list_bows.csv` (198 makers). `makers_meta.json` holds 4 318 makers (every maker with a
+The violin-bow results are in `maker_cagr_master_list_bows.csv` (198 makers). `makers_meta.json` holds 4 507 makers (every maker with a
 counted violin or violin-bow sale, and those of the earlier file: names, dates, country, century; no biographies). Running `analyze.py`
 on the counted sales with this maker file gives each list exactly (violins and bows run separately).
 
@@ -57,7 +57,7 @@ The script estimates inflation-adjusted real growth for **deceased** makers with
 1. **Input.** Loads an auction CSV (searched in order: `auction_data_enhanced.csv`, `all_violin_sales.csv`, `auction_data.csv`) and `makers_meta.json`. Standardizes `maker_id` to integer; excludes bows if a `Type` column is present; parses currency values to numeric. A `USD` column is required (prices are deflated with the US CPI).
 1b. **Growth window.** Only sales from `SALES_FROM_YEAR` on (default **1975**, the same years for every maker; `None` = every sale).
 2. **Active span.** `Start_Active = birth + 25` (default 1500 if birth unknown); `End_Active = death`, or `birth + 85` if death unknown. `Is_Dead = True` if a death year exists or `birth + 85 < 2026`. Sales before `Start_Active` are dropped as misattributions.
-3. **Century.** A manual `century` value in the JSON is respected and preserved; if missing, a fallback is derived as `(birth + 35) // 100 + 1`.
+3. **Century.** Read from `makers_meta.json` as it is (a maker with no century there is `"Unknown"`; there is no fallback in `analyze.py`). The file's century is the century of the middle of the working life, see METHODOLOGY.
 4. **Inflation adjustment.** Raw prices are deflated to constant 2026 currency using the selected index (CPI by default).
 5. **Growth model.** Groups by maker; keeps makers meeting the filter (default **≥ 10 sales over ≥ 15 years**); fits `np.polyfit` OLS to ln(real price) vs. year for the Real CAGR (a nominal rate is computed alongside), with the standard error of the slope (`Real_CAGR_SE`, on the growth-rate scale).
 6. **Regions.** For country-level statistics, countries are grouped by violin-making tradition: Germany, Austria, Czech Republic, Hungary and Switzerland → Central Europe; Belgium, Netherlands → Benelux; Great Britain, Ireland → UK & Ireland; USA, Canada → North America; Spain, Portugal → Iberia. Any group with fewer than 10 makers in the analysed pool is merged into World (Rest of). `makers_meta.json` keeps the actual country.
@@ -133,7 +133,7 @@ maker_id,maker_name,Sale Date Standard,USD,EUR,GBP,Type,Auction House,Hammer Pri
 
 ### `maker_cagr_master_list.csv` (output)
 
-Per-maker aggregates: `maker_id, maker_name, country, century, N_Sales, Span_Years, First_Sale, Last_Sale, Real_CAGR_%, Is_Dead, Real_CAGR_SE` (the last column from the next data version). No transaction-level prices. `First_Sale` is never before 1975 (the growth window).
+Per-maker aggregates: `maker_id, maker_name, country, century, N_Sales, Span_Years, First_Sale, Last_Sale, Real_CAGR_%, Is_Dead, Real_CAGR_SE` (the standard error of the rate). No transaction-level prices. `First_Sale` is never before 1975 (the growth window).
 
 ---
 
@@ -144,7 +144,7 @@ A command-line utility to safely view, add, or edit records in `makers_meta.json
 - **Normalization.** If the JSON is an object keyed by ID, it is converted to the list-of-objects form `analyze.py` expects, injecting `maker_id`.
 - **Lookup.** Prompts for a numeric maker ID with safe type-casting.
 - **Editing.** New IDs prompt for all fields; existing IDs show current values, and pressing Enter keeps a value unchanged.
-- **Century.** Writes a computed century rather than a blank: `"Unknown"` if no birth year; `"21"` if born after 1950 (unless a death year before 2000 gives `"20"`); otherwise `(birth + 35) // 100 + 1`.
+- **Century.** Writes a computed century rather than a blank: `"Unknown"` if no birth year; `"21"` if no death year and born in 1941 or later (alive); otherwise the century of the middle of the working life, `(birth + 16 + end) / 2` with `end` = death year, or birth + 70 if unknown, `century = (middle - 1) // 100 + 1`.
 - **Safe save.** Sorts by `maker_id` and writes UTF-8 with 4-space indentation.
 
 ---

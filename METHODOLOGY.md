@@ -2,7 +2,7 @@
 
 How the auction data are built and how the results in [RESULTS.md](RESULTS.md) are measured. Every rule is given with
 its reason. The detailed checks, with their tables, are in [ROBUSTNESS.md](ROBUSTNESS.md). Figures are those of data
-version 1.18 (frozen 4 November 2026).
+version 1.25 (frozen 19 December 2026).
 
 The lots themselves are public, one file per sale, in
 [Historical Violin Trade Datasets](https://github.com/Frederic-LM/Historical-Violin-Trade-Datasets) (`Auctions/`).
@@ -64,8 +64,8 @@ wherever one turns up.
 - *Cross-checked*: a secondary price that a second, separate record gives alike (the same price, or one differing only
   by the house's premium). Two records count as one where one visibly copies the other.
 
-Version 1.18 holds 128 948 lots (1829–2026). Of the 77 243 lots counted in the analysis, 47 % come from the house's
-own documents and 20 % are cross-checked; 3 % rest on the yearbook or the press alone, and 30 % on a single compiled
+Version 1.25 holds 132 646 lots (1829–2026). Of the 81 149 lots counted in the analysis, 54 % come from the house's
+own documents and 18 % are cross-checked; 4 % rest on the yearbook or the press alone, and 23 % on a single compiled
 record of another house's sale (for example a Sotheby's lot known only from Tarisio's archive). The results hold
 without these last (section 10).
 
@@ -154,6 +154,8 @@ house's words.
 **The maker file** gives each maker's country, century, birth and death years; countries were checked against the
 towns where makers worked.
 
+**Century of a maker.** The century is the century of the *middle of the working life*. A maker is taken to start work at 16 (apprenticeship) and to work until death; when the death year is unknown, until 70 years after birth. The middle is `(birth + 16 + end) / 2`, and the century is `(middle - 1) // 100 + 1` (so the year 1900 is still the 19th century). Examples: Romeo Antoniazzi (1862-1925) has a middle of 1901, so the 20th century; a maker living 1830-1870 has 1858, so the 19th. A maker with no death year who was born in 1941 or later is taken as alive ("21", out of the deceased study). A maker with no birth year keeps the century the file gives (a researcher's reading of the maker's period of work, or "Unknown"). One rule is applied to the whole file; the few centuries decided by hand (for instance a living brand) are kept. Before 26 November 2026 the file mixed three rules (a cut at 49 years that moved a maker born after the middle of a century to the next one, an older birth-century rule, and hand entries); the change moved 360 of the 3 225 makers with a birth year, mostly makers born 1850-1899 from the 19th to the 20th century. It changes the century groups, not the overall result: on the v1.21 data the violin median moves from 0.58 to 0.60 % a year.
+
 ## 7. Attribution
 
 **Every lot is kept; only lots the house gave to a maker at the time of the sale are counted.**
@@ -174,22 +176,22 @@ instrument sold as "school of" may be attributed later.
 
 A lot is counted when all of the following hold (a lot left out is listed under the first rule it fails):
 
-| Rule | Why | Lots left out (v1.18) |
+| Rule | Why | Lots left out (v1.25) |
 |---|---|---|
-| attribution accepted | the market for a maker's own work | 27 024 |
-| auction house known | a lot that cannot be placed in a sale cannot be checked | 15 675 |
-| not a trade sale or trade day | another market (section 4) | 4 060 |
-| the maker is known for certain (no family name alone; Collin-Mézin by year) | which maker is not known | 1 009 |
-| full size (no ½, ¾, 7/8 violins or violin bows) | another market | 969 |
-| no description of a student, damaged, repaired or non-pernambuco instrument | not the maker's normal work | 767 |
-| not a second record of a lot already counted | one lot, one count | 752 |
-| not implausibly cheap: under a tenth of the maker's usual price **and** under half the maker's cheapest sale (same type, within 10 years); or under 0.3 times the maker's cheapest sale in Tarisio's archive | a broken or doubtful instrument, or a reading error | 440 |
-| cracks or missing parts, below high value (read one by one) | not the maker's normal work | 107 |
-| not bought in, withdrawn, or another lot according to the house's documents | the house's own result wins | 104 |
+| attribution accepted | the market for a maker's own work | 28 605 |
+| auction house known | a lot that cannot be placed in a sale cannot be checked | 12 976 |
+| not a trade sale or trade day | another market (section 4) | 4 517 |
+| the maker is known for certain (no family name alone; Collin-Mézin by year) | which maker is not known | 968 |
+| full size (no ½, ¾, 7/8 violins or violin bows) | another market | 1 125 |
+| no description of a student, damaged, repaired or non-pernambuco instrument | not the maker's normal work | 934 |
+| not a second record of a lot already counted | one lot, one count | 819 |
+| not implausibly cheap: under a tenth of the maker's usual price **and** under half the maker's cheapest sale (same type, within 10 years); or under 0.3 times the maker's cheapest sale in Tarisio's archive | a broken or doubtful instrument, or a reading error | 453 |
+| cracks or missing parts, below high value (read one by one) | not the maker's normal work | 198 |
+| not bought in, withdrawn, or another lot according to the house's documents | the house's own result wins | 84 |
 
-A further 798 accepted lots have no maker identifier yet. Lots left out stay in the data. **77 243 lots are counted**:
-violins 34 378, violin bows 26 204, cello bows 5 729, violas 3 767, cellos 3 385, viola bows 3 267, double basses and
-their bows 512.
+A further 818 accepted lots have no maker identifier yet. Lots left out stay in the data. **81 149 lots are counted**:
+violins 36 295, violin bows 27 510, cello bows 5 952, violas 3 865, cellos 3 510, viola bows 3 465, double basses and
+their bows 543, small violins 9.
 
 ## 9. The growth measure
 
@@ -224,12 +226,12 @@ coverage improves markedly, although it stays relatively thin until the early 19
 changes with the window; the level does. Earlier sales stay in the data and on the website.
 
 **Deceased makers.** A maker counts as deceased when the death year is known; or when the maker would be over 85 today;
-or, with no dates at all, when the maker file places the maker before the 21st century (43 of the 639 violin makers,
+or, with no dates at all, when the maker file places the maker before the 21st century (44 of the 656 violin makers,
 mostly firms; for them the 25th-year rule cannot be applied). Living makers are left out: they still sell new
 instruments at their own price, and their record is short.
 
 **Long run, by a neutral rule.** Every maker with at least 5 counted sales before 1950 (press reports included) also
-gets a growth over all their sales, shown as a second line on the website (40 violin makers, 3 bow makers). No maker is
+gets a growth over all their sales, shown as a second line on the website (41 violin makers, 3 bow makers). No maker is
 chosen by name: keeping the early press only for a chosen group would choose the data by the conclusion.
 
 ## 10. Robustness and precision
@@ -237,29 +239,31 @@ chosen by name: keeping the early press only for a chosen group would choose the
 Each test changes one thing; the tables are in [ROBUSTNESS.md](ROBUSTNESS.md).
 
 - **Other data choices** (major houses only, hammer prices, other windows, press reports added): Italy leads and
-  France trails in almost every version; the median moves between 0.35 (hammer prices) and 1.36 (seven
+  France trails in almost every version; the median moves between 0.30 (hammer prices) and 1.33 (seven
   major houses only). The more of the ordinary market is included, the lower the median: recent lots of ordinary
   instruments sell below the same makers' lots at the major houses, and their share of the record grows after 2000.
   Neither version is "the" market: the counted lots aim at the whole public market, the major-house versions at its
   upper part.
-- **Without the lots resting on a single compiled record:** the same spread of fates (15 / 43 / 42 %), Italy first and
-  France last, makers in nearly the same order (rank correlation 0.83).
-- **Other eligibility minimums** (5 sales over 10 years to 20 over 20): median 0.42 to 0.71; Italy first and France
+- **Without the lots resting on a single compiled record:** the same spread of fates (18 / 43 / 39 %), Italy first and
+  France last, makers in nearly the same order (rank correlation 0.86).
+- **Other eligibility minimums** (5 sales over 10 years to 20 over 20): median 0.38 to 0.65; Italy first and France
   last at every threshold.
-- **The implausibly cheap lots put back:** median 0.60 instead of 0.61.
-- **Stricter definitions of deceased** (no-date makers out; death year known only): median 0.69 and 0.80; Italy first
+- **The implausibly cheap lots put back:** median 0.56 instead of 0.57.
+- **Only lots of $1,000 or more** (in 2026 dollars): median 0.60 (620 makers), the same spread of fates (15 / 43 / 42 %),
+  Italy first and France last: the cheap lots do not drive the results.
+- **Stricter definitions of deceased** (no-date makers out; death year known only): median 0.63 and 0.75; Italy first
   and France last.
 - **Price paid or hammer price.** The results use the price paid (the cost of acquiring the instrument); the hammer is
-  closer to what the room bid. Premiums rose over the period, so the two do not grow alike: median 0.61 with the price
-  paid, 0.35 with the hammer. Part of the growth of what buyers pay is the growth of the premium.
-- **A robust slope** (Theil–Sen, which a few outlying sales cannot pull): median 0.57, rank correlation 0.92 with the
+  closer to what the room bid. Premiums rose over the period, so the two do not grow alike: median 0.57 with the price
+  paid, 0.30 with the hammer. Part of the growth of what buyers pay is the growth of the premium.
+- **A robust slope** (Theil–Sen, which a few outlying sales cannot pull): median 0.47, rank correlation 0.91 with the
   least-squares rates.
 - **Precision of each maker's rate.** Median standard error 0.9 point a year (1.3 for makers with 10 to 19 sales, 0.5
   with 50 or more); allowing for lots of the same sale changes almost nothing. For two thirds of makers the 95 %
   interval includes zero: single makers' rates are often imprecise.
 - **Precision of the summary figures:** a bootstrap that resamples whole auction sales (5 000 resamples): median
-  0.61 (95 %: 0.45 to 0.80); Italy minus France 1.88 (1.62 to 2.26), Italy above France in every resample; France's
-  median near zero (−0.47 to 0.00); the three groups vary by about 1.5 points. The same with the selection of makers
+  0.57 (95 %: 0.40 to 0.74); Italy minus France 1.92 (1.64 to 2.28), Italy above France in every resample; France's
+  median near zero (−0.53 to −0.09); the three groups vary by about 1.5 points. The same with the selection of makers
   rerun in each resample.
 
 The bootstrap measures how much the results depend on the particular sales observed. It does not show that the auction
@@ -312,9 +316,10 @@ Each version of the data is frozen, never changed afterwards, and tagged; result
 | Version | Date | Main change | Violin makers measured | Violin median |
 |---|---|---|---|---|
 | 1 | 20 Oct 2026 | first freeze | 706 | 0.47 |
-| 1.2 | 21 Oct 2026 | lots with no house not counted | 617 | 0.56 |
+| 1.2-old | 21 Oct 2026 | lots with no house not counted | 617 | 0.56 |
 | 1.3 | 22 Oct 2026 | the 1993–1999 yearbooks added to cross-check the other records; sources closed | 632 | 0.58 |
 | 1.9 | 23 Oct 2026 | the same lot counted twice removed | 629 | 0.53 |
 | 1.12 | 2 Nov 2026 | sales from 1975 on for every maker | 638 | 0.57 |
 | 1.17 | 3 Nov 2026 | house names cleaned | 639 | 0.58 |
 | 1.18 | 4 Nov 2026 | lots listed twice by a record, and recorded sales of lots the house did not sell, removed | 639 | 0.61 |
+| 1.25 | 19 Dec 2026 | one century rule for every maker (section 6); more of the houses' own documents; sales to December 2026 | 656 | 0.57 |
