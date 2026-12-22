@@ -2,7 +2,7 @@
 
 American violin makers listed with prices in 1942, followed in the auction record to today.
 
-This folder accompanies Section 7.3 of Levi Mazloum, F. (2026), *The verdict never rendered* (manuscript under review). It tests whether the market sorts contemporary makers over time. The test uses a group of makers fixed in advance by someone else, not makers chosen after their fortunes were known.
+This folder tests whether the market sorts contemporary makers over time. The test uses a group of makers fixed in advance by someone else, not makers chosen after their fortunes were known.
 
 ## Source and data
 
@@ -66,7 +66,7 @@ The rules below were fixed before any matching.
 1. Did the 1942 price rank the survivors above the others? This is measured by the area under the curve (AUC) from a Mann–Whitney test.
 2. Did it predict later growth? This is measured by Spearman's rho.
 
-Auction data: data version 1.17 of this repository (frozen 3 November 2026), counted violin lots.
+Auction data: data version 1.25 of this repository (frozen 19 December 2026), counted violin lots.
 
 ## Results
 
@@ -101,7 +101,7 @@ With fourteen measurable makers, the 1942 price neither predicted nor failed to 
 
 ## Citation
 
-Levi Mazloum, F. (2026). *Violin Auction Trends Analytics* (data version 1.17) [Software and data]. GitHub: https://github.com/Frederic-LM/Violin-Auction-Trends-Analytics. Zenodo: https://doi.org/10.5281/zenodo.20686726 (all versions; each release has its own DOI on that page).
+Levi Mazloum, F. (2026). *Violin Auction Trends Analytics* (data version 1.25) [Software and data]. GitHub: https://github.com/Frederic-LM/Violin-Auction-Trends-Analytics. Zenodo: https://doi.org/10.5281/zenodo.20686726 (all versions; each release has its own DOI on that page).
 
 ## Licence
 

@@ -54,7 +54,7 @@ def save_makers(makers):
 
 def calculate_century(birth, death):
     """
-    The one century rule (26 Nov 2026; tools/makers/century_rule.py in analytic2, notes/METHODOLOGY.md 6.7):
+    The one century rule:
     the century of the MIDDLE of the working life. Work starts at 16 and ends at death (death unknown:
     birth + 70). middle = (birth + 16 + end) / 2, century = (middle - 1) // 100 + 1. No birth year: "Unknown".
     No death year and born 1941 or later (alive): "21".

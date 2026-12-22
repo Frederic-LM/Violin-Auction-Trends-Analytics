@@ -86,7 +86,7 @@ Two lines from the same source are never merged (three identical bows sold the s
 **Testing the matching against chance.** The matching is run again with the sale dates of one group of sources moved
 by a year, so that every pair still accepted is a coincidence. Chance pairs divided by the pairs the real run accepts
 between the same sources estimate the share of accepted matches that are false: 0.5 % over all pairs of sources tested
-(0.6 % for the largest pair; at most 1.0 % for any pair with at least 1 000 matches). Every new matching
+(0.6 % for the largest pair; at most 1.08 % for any pair with at least 1 000 matches). Every new matching
 rule goes through this test (ROBUSTNESS.md, section 7).
 
 **One lot, one price.** House, day and lot number identify a lot. When two records give it at prices no buyer's
@@ -185,7 +185,7 @@ A lot is counted when all of the following hold (a lot left out is listed under 
 | full size (no ½, ¾, 7/8 violins or violin bows) | another market | 1 125 |
 | no description of a student, damaged, repaired or non-pernambuco instrument | not the maker's normal work | 934 |
 | not a second record of a lot already counted | one lot, one count | 819 |
-| not implausibly cheap: under a tenth of the maker's usual price **and** under half the maker's cheapest sale (same type, within 10 years); or under 0.3 times the maker's cheapest sale in Tarisio's archive | a broken or doubtful instrument, or a reading error | 453 |
+| not implausibly cheap: under a tenth of the maker's usual price **and** under half the maker's cheapest sale (same type, within 10 years); or under 0.3 times the maker's cheapest sale of that kind (instrument or bow, constant dollars) among those taken from Tarisio's records and own sales (at least five) | a broken or doubtful instrument, or a reading error | 453 |
 | cracks or missing parts, below high value (read one by one) | not the maker's normal work | 198 |
 | not bought in, withdrawn, or another lot according to the house's documents | the house's own result wins | 84 |
 
@@ -295,7 +295,7 @@ locked: a later change to any of their lots is reported and must be deliberate.
 
 ## 13. Known limits
 
-- **Coverage thins before 1980** (30 to 100 counted violin sales a year before 1983).
+- **Coverage thins before 1980** (31 to 76 counted violin lots a year in 1970-74, 127 to 329 in 1975-82).
 - **Condition is mostly unrecorded.** Obvious cases are removed (section 8); the rest is not controlled.
 - **Attribution is the house's**, the expert's view at the time of the sale; a later opinion is not applied.
 - **Two houses are not always two experts:** in France one expert often works for several houses.

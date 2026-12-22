@@ -26,7 +26,10 @@ This repository holds the analysis:
 - the maker metadata (`makers_meta.json`: names, dates, country, century);
 - an empty **data template** (`all_violin_sales_template.csv`) showing the input schema;
 - `fairfield_1942/`: the Fairfield 1942 cohort (American makers priced in 1942, followed at auction to today), with its
-  own README.
+  own README;
+- `ranks_then_now/`: makers' rank by median price, London salerooms 1893-1911 against 2010-26, with the lots behind
+  it and the script;
+- `robustness/`: the code behind [ROBUSTNESS.md](ROBUSTNESS.md).
 
 The maker-ID system follows Tarisio's public numerical index (a numbering convention, not redistributed data); see below.
 
