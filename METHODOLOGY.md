@@ -251,6 +251,9 @@ Each test changes one thing; the tables are in [ROBUSTNESS.md](ROBUSTNESS.md).
 - **The implausibly cheap lots put back:** median 0.56 instead of 0.57.
 - **Only lots of $1,000 or more** (in 2026 dollars): median 0.60 (620 makers), the same spread of fates (15 / 43 / 42 %),
   Italy first and France last: the cheap lots do not drive the results.
+- **Auction-house effects** (violins; one price level per house, common to all makers): median 0.92 instead of 0.57,
+  France +0.10 instead of -0.28, Italy still ahead of France: part of the French decline reflects where lots are sold
+  ([ROBUSTNESS.md](ROBUSTNESS.md), section 8).
 - **Stricter definitions of deceased** (no-date makers out; death year known only): median 0.63 and 0.75; Italy first
   and France last.
 - **Price paid or hammer price.** The results use the price paid (the cost of acquiring the instrument); the hammer is

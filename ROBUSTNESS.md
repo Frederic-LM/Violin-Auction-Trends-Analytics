@@ -2,7 +2,7 @@
 
 Frozen 2026-12-19. The detailed checks behind [METHODOLOGY.md](METHODOLOGY.md) (section numbers refer to it); the results are in [RESULTS.md](RESULTS.md). Every table is computed again at each version.
 
-Contents: 1. The results under other data choices; 2. Eligibility threshold; 3. Implausibly cheap lots put back; 4. Which makers count as deceased; 5. Precision of each maker's rate; 6. Precision of the summary figures; 7. Matching: the chance test.
+Contents: 1. The results under other data choices; 2. Eligibility threshold; 3. Implausibly cheap lots put back; 4. Which makers count as deceased; 5. Precision of each maker's rate; 6. Precision of the summary figures; 7. Matching: the chance test; 8. Auction-house effects.
 
 ## 1. The results under other data choices
 
@@ -145,3 +145,30 @@ The matching is run again with the sale dates of one group of sources moved forw
 
 - All pairs of sources tested: **0.47 %** of accepted matches are estimated false.
 - The largest pair of sources: 0.64 %; the highest rate among the pairs with at least 1 000 accepted matches: 1.08 %.
+
+## 8. Auction-house effects
+
+Violins, sales from 1975 on. Code: [robustness/house_effects.py](robustness/house_effects.py).
+
+Price levels differ between auction houses, and the mix of houses changed after 2000. The results compare each maker's
+lots whatever the house. Here one effect per house, common to all makers, is added (log real price = maker + maker's
+trend + house): the median rises from 0.57 to 0.92 % a year and France from -0.28 to +0.10. So part of the French
+decline reflects where lots are sold. Measuring each maker's slope inside each house only gives the same direction
+(median 0.88 against 0.61 for the same 508 makers without house effects; France -0.16). Italy stays ahead of France in
+every version. The lot counts below are those of the measured makers only, so they are lower than in section 1.
+
+- **Slope inside each house:** every maker's lots are compared only with the same maker's lots at the same house;
+  makers keeping more than 15% of the spread of their sale years are measured.
+- **Implausibly dear lots** (the mirror of the rule for implausibly cheap lots): a lot is left out when its price is
+  over 10 times the median of the maker's other sales within 10 years and over twice the dearest of them, with at least
+  five such sales. 7 lots; the median stays 0.57.
+
+| Data | Lots | Makers | Median | Lost > 1 % | Within 1 % | Gained > 1 % | Italy | France |
+|---|---|---|---|---|---|---|---|---|
+| Counted lots (the results) | 27,039 | 656 | 0.57 | 17% | 41% | 41% | 1.65 | -0.28 |
+| Auction-house effects | 27,039 | 656 | 0.92 | 11% | 41% | 48% | 1.88 | 0.10 |
+| Slope inside each house | 24,612 | 508 | 0.88 | 23% | 30% | 48% | 1.79 | -0.16 |
+|   the same makers, no house effect | 24,612 | 508 | 0.61 | 16% | 42% | 42% | 1.65 | -0.24 |
+| Without 7 implausibly dear lots | 27,032 | 656 | 0.57 | 17% | 41% | 41% | 1.65 | -0.24 |
+
+House effects (log points, houses with 300 lots or more): Gardiner Houlgate -0.50, Millon & Associés -0.43, Amati -0.29, Skinner -0.12, Brompton's -0.09, Vichy Enchères -0.07, Phillips -0.06, Ingles & Hayday -0.02, Bonhams +0.08, Bongartz's +0.08, Christie's +0.10, Tarisio +0.15, Sotheby's +0.17
